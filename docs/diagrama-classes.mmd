@@ -1,0 +1,135 @@
+classDiagram
+  direction TB
+
+  class Cliente {
+    -nome
+    -documento
+    -email
+    -telefone
+    +eh_pessoa_juridica()
+    +documento_formatado()
+    +telefone_formatado()
+    +para_registro()
+  }
+
+  class Contrato {
+    +INDICE_PADRAO
+    +CODIGO
+    -numero
+    -cliente
+    -valor_base
+    -data_inicio
+    -data_fim
+    -indice_reajuste
+    +status()
+    +dias_para_vencer()
+    +renovar()
+    +detalhes_especificos()
+    +para_registro()
+    +aplicar_registro()
+    +calcular_reajuste()*
+    +valor_atual()*
+    +valor_mensal_equivalente()*
+  }
+
+  class ContratoMensal {
+    +INDICE_PADRAO = 0.05
+    +CODIGO = "mensal"
+    +calcular_reajuste()
+    +valor_atual()
+    +valor_mensal_equivalente()
+  }
+
+  class ContratoAnual {
+    +INDICE_PADRAO = 0.08
+    +CODIGO = "anual"
+    -pagamento_antecipado
+    +calcular_reajuste()
+    +valor_atual()
+    +valor_mensal_equivalente()
+    +detalhes_especificos()
+    +para_registro()
+    +aplicar_registro()
+  }
+
+  class Alerta {
+    -contrato
+    -nivel
+    -mensagem
+    +exige_acao()
+    +prioridade()
+    +#95;#95;lt#95;#95;()
+  }
+
+  class GerenciadorContratos {
+    -contratos
+    +adicionar()
+    +remover()
+    +buscar_por_numero()
+    +buscar_cliente()
+    +listar_clientes()
+    +listar_vencendo()
+    +gerar_alertas()
+    +faturamento_mensal_previsto()
+    +#95;#95;len#95;#95;()
+    +#95;#95;iter#95;#95;()
+  }
+
+  class RepositorioCSV {
+    -pasta
+    -arquivo_clientes
+    -arquivo_contratos
+    -erros
+    +salvar(gerenciador)
+    +carregar()
+    +get_erros()
+  }
+
+  class Tk {
+    <<tkinter>>
+  }
+
+  class Toplevel {
+    <<tkinter>>
+  }
+
+  class JanelaPrincipal {
+    -gerenciador
+    -repositorio
+    +atualizar()
+    -novo_contrato()
+    -renovar_contrato()
+    -remover_contrato()
+    -salvar()
+  }
+
+  class FormularioContrato {
+    -gerenciador
+    -resultado
+    -cliente_existente
+    +get_resultado()
+    -validar_campo()
+    -salvar()
+  }
+
+  class JanelaDetalhes {
+    -contrato
+  }
+
+  note for Cliente "Validação no módulo cliente.py:<br>validar_nome(), validar_documento(),<br>validar_email(), validar_telefone()"
+  note for Contrato "Validação no módulo contrato.py:<br>validar_numero(), validar_valor(),<br>validar_data(), validar_periodo(), validar_indice()"
+
+  Contrato <|-- ContratoMensal
+  Contrato <|-- ContratoAnual
+  Contrato "*" --> "1" Cliente
+  Alerta "*" --> "1" Contrato
+  GerenciadorContratos "1" o-- "*" Contrato
+  GerenciadorContratos ..> Alerta
+  RepositorioCSV ..> GerenciadorContratos
+  Tk <|-- JanelaPrincipal
+  Toplevel <|-- FormularioContrato
+  Toplevel <|-- JanelaDetalhes
+  JanelaPrincipal --> GerenciadorContratos
+  JanelaPrincipal --> RepositorioCSV
+  JanelaPrincipal ..> FormularioContrato
+  JanelaPrincipal ..> JanelaDetalhes
