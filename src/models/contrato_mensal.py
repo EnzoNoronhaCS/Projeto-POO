@@ -3,6 +3,7 @@ from models.contrato import Contrato
 
 class ContratoMensal(Contrato):
     INDICE_PADRAO = 0.05
+    CODIGO = "mensal"
 
     def calcular_reajuste(self, referencia=None):
         ciclos = self.ciclos_de_reajuste(referencia)
