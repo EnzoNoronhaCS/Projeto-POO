@@ -88,10 +88,10 @@ class Alerta:
         return f"[{self.__nivel.upper()}] {self.__mensagem}"
 
     def __repr__(self):
-        return self.__str__()    
+        return self.__str__()
 
     def atualizar(self, referencia=None):
         if referencia is not None:
             self.__referencia = referencia
         self.__nivel = self.__definir_nivel()
-        self.__mensagem = self.gerar_mensagem()    
+        self.__mensagem = self.gerar_mensagem()
