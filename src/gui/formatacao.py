@@ -32,3 +32,5 @@ def tipo_curto(contrato):
 def percentual(indice):
     texto = f"{indice * 100:.2f}".rstrip("0").rstrip(".").replace(".", ",")
     return f"{texto}%"
+
+
