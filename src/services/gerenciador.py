@@ -52,6 +52,24 @@ class GerenciadorContratos:
                 encontrados.append(contrato)
         return encontrados
 
+    def buscar_cliente(self, documento):
+        alvo = "".join(c for c in str(documento) if c.isdigit())
+        if alvo == "":
+            return None
+        for contrato in self.__contratos:
+            cliente = contrato.get_cliente()
+            if cliente.get_documento() == alvo:
+                return cliente
+        return None
+
+    def listar_clientes(self):
+        clientes = []
+        for contrato in self.__contratos:
+            cliente = contrato.get_cliente()
+            if cliente not in clientes:
+                clientes.append(cliente)
+        return clientes
+
     def listar_todos(self):
         return list(self.__contratos)
 
