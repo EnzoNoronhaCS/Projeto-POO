@@ -4,6 +4,7 @@ from models.contrato import Contrato
 class ContratoAnual(Contrato):
     INDICE_PADRAO = 0.08
     DESCONTO_ANTECIPACAO = 0.10
+    CODIGO = "anual"
 
     def __init__(self, numero, cliente, valor_base, data_inicio, data_fim, indice_reajuste=None, pagamento_antecipado=False):
         super().__init__(numero, cliente, valor_base, data_inicio, data_fim, indice_reajuste)
@@ -32,6 +33,17 @@ class ContratoAnual(Contrato):
 
     def tipo(self):
         return "Contrato anual"
+
+    def detalhes_especificos(self):
+        return [("Pagamento antecipado", "sim" if self.__pagamento_antecipado else "não")]
+
+    def para_registro(self):
+        registro = super().para_registro()
+        registro["pagamento_antecipado"] = "sim" if self.__pagamento_antecipado else "nao"
+        return registro
+
+    def aplicar_registro(self, registro):
+        self.set_pagamento_antecipado(registro["pagamento_antecipado"].strip().lower() == "sim")
 
     def __str__(self):
         marcador = " | à vista" if self.__pagamento_antecipado else ""
